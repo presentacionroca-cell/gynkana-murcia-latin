@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ginkana Epigráfica · Latín en las Calles de Murcia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-stone: #f6f2ea;
+      --ink-roman: #1e1b18;
+      --terracotta: #9e3b24;
+      --terracotta-dark: #7b2b18;
+      --ochre: #b47b2b;
+      --olive: #355e47;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-stone);
+      color: var(--ink-roman);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-roman {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+    .glass-card {
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid rgba(120, 98, 72, 0.18);
+      box-shadow: 0 8px 24px -10px rgba(30, 27, 24, 0.14);
+    }
+    .epigraph-box {
+      background: linear-gradient(145deg, #241f1b 0%, #382f27 100%);
+      color: #f9f3e6;
+      border: 1px solid #8a693b;
+      box-shadow: inset 0 1px 0 rgba(255,235,190,0.18), 0 10px 22px -12px rgba(20,16,12,0.5);
+    }
+    .option-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Barra superior móvil -->
+  <header class="sticky top-0 z-30 bg-[#1e1b18]/95 backdrop-blur-md text-stone-100 border-b border-amber-500/25">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button id="btn-home" onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+        <span class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center font-roman font-bold text-amber-300 text-base shrink-0">
+          SPQR
+        </span>
+        <div class="leading-tight">
+          <div class="font-roman font-bold text-sm tracking-wide text-amber-200 group-hover:text-amber-100">
+            MURCIA LATINA
+          </div>
+          <div id="header-subtitle" class="text-[11px] text-stone-300 truncate max-w-[180px]">
+            Ginkana Epigráfica Móvil
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <div id="score-pill" class="hidden items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-200 px-2.5 py-1 rounded-full text-xs font-bold">
+          <span>★</span>
+          <span id="header-score">0</span>
+          <span class="text-amber-300/70 font-normal">pts</span>
+        </div>
+        <button onclick="openProgressModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/15 text-stone-200 text-xs font-semibold" title="Resumen y progreso">
+          Progreso
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-5">
+
+    <!-- PANTALLA 1: INICIO / CONFIGURACIÓN -->
+    <section id="screen-home" class="space-y-5">
+      <!-- Hero -->
+      <div class="epigraph-box rounded-3xl p-5 relative overflow-hidden">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-[11px] font-semibold tracking-wide mb-3">
+          <span>APP MÓVIL · CALLEJERO DE MURCIA</span>
+        </div>
+        <h1 class="font-roman text-2xl font-bold leading-snug text-amber-50">
+          Inscripciones Latinas en las Calles de Murcia
+        </h1>
+        <p class="mt-2 text-sm text-stone-300 leading-relaxed">
+          Recorre el casco histórico con tu equipo, localiza cada lápida en la calle, consulta su transcripción y traducción, y supera las pruebas desde el móvil.
+        </p>
+        <div class="mt-4 pt-3.5 border-t border-amber-200/15 flex items-center justify-between text-xs text-amber-200/85">
+          <span>Basado en Milagros del Amo Lozano (<em>Murgetana</em>)</span>
+          <span class="font-semibold">s. VI – XXI</span>
+        </div>
+      </div>
+
+      <!-- Configuración del equipo -->
+      <div class="glass-card rounded-3xl p-5 space-y-4">
+        <h2 class="font-roman text-base font-bold text-stone-900 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[#9e3b24] text-white text-xs flex items-center justify-center font-sans font-bold">1</span>
+          Configura tu equipo
+        </h2>
+
+        <div>
+          <label for="team-name" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+            Nombre del equipo
+          </label>
+          <input
+            id="team-name"
+            type="text"
+            placeholder="Ej. Legio IX · Los Gladiadores del Segura"
+            class="w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#9e3b24] focus:border-[#9e3b24]"
+          />
+        </div>
+
+        <!-- Nivel -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+            Nivel de latín
+          </label>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button type="button" id="lvl-beginners" onclick="selectLevel('beginners')" class="lvl-card text-left p-3.5 rounded-2xl border-2 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-stone-900">Principiantes · 1.er trimestre</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Con traducción</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                Incluye traducción guiada y preguntas de morfología y sintaxis inicial: casos y declinaciones, adjetivos, CCL, persona y presente, imperfecto o pretérito perfecto simple.
+              </p>
+            </button>
+
+            <button type="button" id="lvl-bachillerato" onclick="selectLevel('bachillerato')" class="lvl-card text-left p-3.5 rounded-2xl border-2 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-stone-900">Bachillerato · Análisis completo</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Epigrafía y gramática</span>
+              </div>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                Retos de sintaxis latina, casos, fuentes bíblicas o clásicas, cronología y contexto histórico-artístico de Murcia.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ruta -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+            Extensión de la ruta
+          </label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="route-short" onclick="selectRoute('short')" class="route-card text-left p-3.5 rounded-2xl border-2 transition">
+              <div class="font-bold text-sm text-stone-900">Ruta Esencial</div>
+              <div class="text-xs text-stone-600 mt-0.5">6 paradas · ~60-75 min</div>
+            </button>
+            <button type="button" id="route-full" onclick="selectRoute('full')" class="route-card text-left p-3.5 rounded-2xl border-2 transition">
+              <div class="font-bold text-sm text-stone-900">Ruta Completa</div>
+              <div class="text-xs text-stone-600 mt-0.5">12 paradas · ~2-2,5 h</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Orden escalonado por equipo -->
+        <div class="pt-1 border-t border-stone-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="rotation-slot" class="text-xs font-bold uppercase tracking-wider text-stone-600">
+              Orden de salida del equipo
+            </label>
+            <span class="text-[11px] font-semibold text-[#9e3b24]">Evita aglomeraciones</span>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Cada turno rota el orden de las paradas para que los equipos no coincidan todos en el mismo monumento a la vez.
+          </p>
+          <select id="rotation-slot" onchange="onRotationChange()" class="w-full rounded-2xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#9e3b24]">
+            <option value="auto">Automático según nombre del equipo (recomendado)</option>
+            <option value="0">Turno 1 · Empieza en la 1.ª parada de la ruta</option>
+            <option value="1">Turno 2 · Rotación +1 parada</option>
+            <option value="2">Turno 3 · Rotación +2 paradas</option>
+            <option value="3">Turno 4 · Rotación +3 paradas</option>
+            <option value="4">Turno 5 · Rotación +4 paradas</option>
+            <option value="5">Turno 6 · Rotación +5 paradas</option>
+          </select>
+          <div id="first-stop-preview" class="text-xs bg-amber-50 border border-amber-200/80 text-stone-800 rounded-xl px-3 py-2">
+            Primera parada asignada: <strong id="preview-first-stop-name">...</strong>
+          </div>
+        </div>
+
+        <button type="button" onclick="startGymkhana()" class="w-full py-3.5 px-5 rounded-2xl bg-[#9e3b24] hover:bg-[#7b2b18] active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-[#9e3b24]/25 transition">
+          Comenzar ginkana en el móvil →
+        </button>
+      </div>
+
+      <!-- Normas rápidas -->
+      <div class="glass-card rounded-3xl p-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5">Dinámica en la calle</h3>
+        <ul class="space-y-2 text-xs text-stone-700">
+          <li class="flex items-start gap-2">
+            <span class="text-[#9e3b24] font-bold">•</span>
+            <span>Usa <strong>Abrir en Google Maps</strong> para llegar al punto exacto de cada inscripción.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-[#9e3b24] font-bold">•</span>
+            <span>Compara la piedra con la <strong>Transcripción desarrollada</strong> si hay abreviaturas o desgaste.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-[#9e3b24] font-bold">•</span>
+            <span>Sube o haz una <strong>foto de la inscripción</strong> en cada parada (+5 pts extra).</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: MAPA DE PARADAS DE LA RUTA -->
+    <section id="screen-route" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div id="route-team-badge" class="text-xs font-bold uppercase tracking-wider text-[#9e3b24]">EQUIPO</div>
+            <h2 id="route-title" class="font-roman text-lg font-bold text-stone-900">Itinerario</h2>
+          </div>
+          <div class="text-right">
+            <div id="route-progress-text" class="text-sm font-extrabold text-stone-900">0 / 6</div>
+            <div class="text-[11px] text-stone-500">completadas</div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden mt-3">
+          <div id="route-progress-bar" class="h-full bg-[#355e47] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-xs text-stone-600">
+          <span id="route-meta-tags">Nivel · Orden rotado</span>
+          <button type="button" onclick="showHomeConfig()" class="font-bold text-[#9e3b24] hover:underline">
+            Cambiar equipo / orden
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista ordenada de paradas según rotación del equipo -->
+      <div id="stops-list" class="space-y-3"></div>
+
+      <!-- Botón resumen final -->
+      <div class="pt-2">
+        <button type="button" onclick="openProgressModal()" class="w-full py-3.5 px-4 rounded-2xl bg-[#1e1b18] hover:bg-stone-800 text-amber-100 font-bold text-sm shadow">
+          Ver puntuación y generar informe del equipo
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RETO DE LA PARADA -->
+    <section id="screen-stop" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="showRouteScreen()" class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 bg-white border border-stone-300 px-3 py-2 rounded-xl shadow-sm hover:bg-stone-50">
+          ← Volver a la ruta
+        </button>
+        <span id="stop-step-pill" class="text-xs font-bold px-3 py-1.5 rounded-full bg-stone-800 text-amber-200">
+          Parada 1 de 6
+        </span>
+      </div>
+
+      <!-- Tarjeta del monumento y ubicación -->
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="stop-era-badge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-1">
+              Época
+            </span>
+            <h2 id="stop-title" class="font-roman text-lg font-bold text-stone-900 leading-snug">
+              Título parada
+            </h2>
+          </div>
+          <span id="stop-status-badge" class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">
+            Pendiente
+          </span>
+        </div>
+
+        <p id="stop-location-desc" class="text-xs text-stone-600 leading-relaxed"></p>
+
+        <a id="stop-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#355e47] hover:bg-[#294937] text-white font-bold text-xs shadow-sm transition">
+          <span>📍</span>
+          <span>Abrir ubicación en Google Maps</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- Inscripción en latín + Transcripción desarrollada + Traducción (principiantes) -->
+      <div class="epigraph-box rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            Inscripción latina
+          </span>
+          <button type="button" id="btn-toggle-expanded" onclick="toggleExpandedTranscription()" class="text-xs font-bold px-3 py-1 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-100 transition">
+            Transcripción desarrollada
+          </button>
+        </div>
+
+        <div id="stop-latin-raw" class="font-roman text-sm sm:text-base font-bold tracking-wide text-amber-50 leading-relaxed bg-black/25 rounded-2xl p-3.5 border border-amber-200/15">
+        </div>
+
+        <!-- Desplegable de transcripción desarrollada -->
+        <div id="expanded-transcription-box" class="hidden rounded-2xl bg-amber-50 text-stone-900 p-3.5 border border-amber-300 space-y-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#9e3b24]">
+            Transcripción desarrollada
+          </div>
+          <div id="stop-latin-expanded" class="text-sm font-semibold leading-relaxed"></div>
+        </div>
+
+        <!-- Traducción visible en nivel Principiantes -->
+        <div id="beginners-translation-box" class="hidden rounded-2xl bg-emerald-950/60 border border-emerald-400/30 p-3.5 space-y-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+            Traducción orientativa (1.er trimestre)
+          </div>
+          <div id="stop-translation-text" class="text-xs sm:text-sm text-emerald-50 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- Pregunta del reto -->
+      <div class="glass-card rounded-3xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span id="question-tag" class="text-[11px] font-bold uppercase tracking-wider text-[#9e3b24]">
+            Reto de la inscripción
+          </span>
+          <span class="text-xs font-bold text-stone-500">+15 pts</span>
+        </div>
+
+        <p id="question-prompt" class="text-sm font-bold text-stone-900 leading-snug"></p>
+
+        <div id="question-options" class="space-y-2.5"></div>
+
+        <div id="question-feedback" class="hidden rounded-2xl p-3.5 text-xs leading-relaxed border"></div>
+      </div>
+
+      <!-- Prueba de foto de la inscripción -->
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-stone-900">Prueba fotográfica en la calle</h3>
+            <p class="text-xs text-stone-600">Sube o haz una foto de la inscripción real para sumar +5 puntos extra.</p>
+          </div>
+          <span id="photo-bonus-badge" class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+            +5 pts
+          </span>
+        </div>
+
+        <label class="block cursor-pointer">
+          <input id="photo-input" type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" class="hidden" />
+          <div class="w-full py-3 px-4 rounded-2xl border-2 border-dashed border-stone-300 hover:border-[#9e3b24] bg-stone-50 text-center text-xs font-bold text-stone-700 transition">
+            📷 Hacer o subir foto de la inscripción
+          </div>
+        </label>
+
+        <div id="photo-preview-wrap" class="hidden space-y-2">
+          <img id="photo-preview-img" src="" alt="Vista previa de la inscripción" class="w-full max-h-60 object-cover rounded-2xl border border-stone-200" />
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-emerald-700">✓ Foto adjuntada (+5 pts contabilizados)</span>
+            <button type="button" onclick="removePhoto()" class="text-red-600 font-bold hover:underline">Quitar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación entre paradas -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button type="button" id="btn-prev-stop" onclick="navigateStop(-1)" class="flex-1 py-3 px-4 rounded-2xl bg-white border border-stone-300 text-stone-800 font-bold text-xs shadow-sm hover:bg-stone-50">
+          ← Anterior
+        </button>
+        <button type="button" id="btn-next-stop" onclick="navigateStop(1)" class="flex-1 py-3 px-4 rounded-2xl bg-[#9e3b24] hover:bg-[#7b2b18] text-white font-bold text-xs shadow">
+          Siguiente parada →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE RESUMEN / PROGRESO -->
+  <div id="progress-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#fdfaf4] w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto space-y-4 border border-stone-200 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <div>
+          <h3 class="font-roman text-lg font-bold text-stone-900">Resumen del Equipo</h3>
+          <p id="modal-team-sub" class="text-xs text-stone-600"></p>
+        </div>
+        <button type="button" onclick="closeProgressModal()" class="w-8 h-8 rounded-full bg-stone-200 text-stone-800 font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-white rounded-2xl p-3 border border-stone-200">
+          <div id="modal-score" class="text-xl font-extrabold text-[#9e3b24]">0</div>
+          <div class="text-[11px] text-stone-500 font-medium">Puntos</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-stone-200">
+          <div id="modal-answered" class="text-xl font-extrabold text-stone-900">0/0</div>
+          <div class="text-[11px] text-stone-500 font-medium">Preguntas</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 border border-stone-200">
+          <div id="modal-photos" class="text-xl font-extrabold text-[#355e47]">0</div>
+          <div class="text-[11px] text-stone-500 font-medium">Fotos</div>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+          Informe para enviar al profesorado
+        </label>
+        <textarea id="report-output" rows="7" readonly class="w-full rounded-2xl border border-stone-300 bg-white p-3 text-xs font-mono text-stone-800 focus:outline-none"></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="copyReport()" class="flex-1 py-3 px-4 rounded-2xl bg-[#355e47] hover:bg-[#294937] text-white font-bold text-xs">
+          Copiar informe
+        </button>
+        <button type="button" onclick="resetGymkhana()" class="py-3 px-4 rounded-2xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-xs">
+          Reiniciar partida
+        </button>
+      </div>
+      <div id="copy-toast" class="hidden text-center text-xs font-bold text-emerald-700">
+        ✓ Informe copiado al portapapeles
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STOPS = [
+      {
+        id: 'torre-catedral',
+        inShortRoute: true,
+        num: 1,
+        title: 'Torre de la Catedral · Plaza de la Cruz',
+        era: 'Siglo XVI · 1521',
+        locationDesc: 'Debajo de la Torre de la Catedral, en la Plaza de la Cruz. Conmemora el inicio de las obras proyectadas por Francisco y Jacobo Florentino.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Cruz+Murcia+Catedral',
+        latinRaw: 'ANNO DÑI.M.CCCCC.XXI.DIE.XVIIII.OCTOBRIS INCEPTVM EST HOC OPVS SVB LEONE.X.SVMO PONTIFICE.SVI PONTIFICATVS ANNO.VIIII CAROLO IMPERATORE CVM IOANNA MATRE REGNANTIBVS IN HISPANIA MATTHEO SANCTI ANGELI DIACONO CARDINALE EPISCOPO CARTHAGINENSI.',
+        latinExpanded: 'Anno Domini MCCCCCXXI die XVIIII Octobris inceptum est hoc opus sub Leone X Summo Pontifice sui pontificatus anno VIIII, Carolo Imperatore cum Ioanna matre regnantibus in Hispania, Mattheo Sancti Angeli Diacono Cardinale Episcopo Carthaginensi.',
+        translation: 'En el año del Señor 1521, el día 19 de octubre, se empezó esta obra bajo León X, sumo Pontífice, en el noveno año de su pontificado, reinando en España el emperador Carlos y su madre, Juana, siendo obispo de Cartagena Mateo, Cardenal Diácono de Sant'Angelo.',
+        beginners: {
+          tag: 'Tiempo verbal y fecha · 1.er trimestre',
+          prompt: 'Según la inscripción y su traducción, ¿qué fecha marca el inicio de esta obra y en qué tiempo simple se sitúa la acción en la traducción?',
+          options: [
+            { label: 'El 19 de octubre de 1521; en la traducción aparece en pretérito perfecto simple («se empezó»).', correct: true },
+            { label: 'El 6 de octubre de 1521; en la traducción aparece en presente de indicativo («se empieza»).', correct: false },
+            { label: 'El 19 de noviembre de 1521; en la traducción aparece en pretérito imperfecto («se empezaba»).', correct: false }
+          ],
+          explanation: 'La lápida indica DIE XVIIII OCTOBRIS del año 1521 (19 de octubre), y la traducción recoge la acción concluida en pretérito perfecto simple («se empezó»).'
+        },
+        bachillerato: {
+          tag: 'Cronología y ablativo absoluto',
+          prompt: '¿Qué acontecimiento conmemora esta lápida fechada el 19 de octubre de 1521 y qué construcción sintáctica emplea con «Carolo Imperatore cum Ioanna matre regnantibus»?',
+          options: [
+            { label: 'El inicio de las obras de la Torre; expresa circunstancia temporal mediante un ablativo absoluto.', correct: true },
+            { label: 'La consagración del altar mayor; emplea una oración de relativo con subjuntivo.', correct: false },
+            { label: 'La finalización del tercer cuerpo de la Torre; usa un genitivo partitivo.', correct: false }
+          ],
+          explanation: 'Conmemora el comienzo de la construcción de la Torre bajo el obispo Mateo Lang, León X y Carlos I con su madre Juana mediante construcciones de ablativo.'
+        }
+      },
+      {
+        id: 'fachada-catedral-tomas',
+        inShortRoute: false,
+        num: 2,
+        title: 'Fachada de la Catedral · Santo Tomás de Aquino',
+        era: 'Siglo XVIII · 1736–1751',
+        locationDesc: 'En la hornacina del estribo circular izquierdo del imafronte barroco de la Catedral, reconstruido tras el derrumbe de 1734.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Fachada+Catedral+de+Murcia',
+        latinRaw: 'ECCE PLUS QUAM SALOM. HIC',
+        latinExpanded: 'Ecce plus quam Salomon hic.',
+        translation: 'He aquí que más que Salomón es este.',
+        beginners: {
+          tag: 'Pronombre/adverbio y comparativo · 1.er trimestre',
+          prompt: 'En la inscripción «Ecce plus quam Salomon hic», ¿qué función cumple «hic» y qué indica «quam» en la traducción?',
+          options: [
+            { label: '«Hic» señala cercanía («este») y «quam» introduce el segundo término de la comparación («que»).', correct: true },
+            { label: '«Hic» es un verbo en pretérito imperfecto y «quam» es un complemento circunstancial de lugar.', correct: false },
+            { label: '«Hic» significa «ayer» y «quam» indica finalidad.', correct: false }
+          ],
+          explanation: '«Hic» funciona aquí como demostrativo («este») referido a la imagen de Santo Tomás, y «quam» enlaza los elementos comparados («más que Salomón»).'
+        },
+        bachillerato: {
+          tag: 'Fuente bíblica y retórica barroca',
+          prompt: '¿De qué pasaje evangélico procede esta fórmula aplicada aquí a Santo Tomás de Aquino?',
+          options: [
+            { label: 'Del Evangelio de Mateo (12, 42), en palabras de Jesús.', correct: true },
+            { label: 'De las Metamorfosis de Ovidio, libro VIII.', correct: false },
+            { label: 'Del libro del Génesis, capítulo 1.', correct: false }
+          ],
+          explanation: 'Jesús pronuncia «Ecce plus quam Salomon hic» en Mt 12, 42; el programa iconográfico barroco de la fachada lo vincula con la sabiduría teológica de Santo Tomás.'
+        }
+      },
+      {
+        id: 'san-fulgencio',
+        inShortRoute: false,
+        num: 3,
+        title: 'Antiguo Seminario de San Fulgencio · Plaza de los Apóstoles',
+        era: 'Finales del s. XVI · 1598',
+        locationDesc: 'En la portada del edificio de la Plaza de los Apóstoles (hoy Escuela Superior de Arte Dramático y Danza), fundado por el obispo Sancho Dávila.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Plaza+de+los+Apostoles+Murcia',
+        latinRaw: 'D. SANCTIS. DAVILA EPIS A. 1598 ECCLESIAE CARTHAGIS PONTS',
+        latinExpanded: 'Dominus Sanctius Davila Episcopus. Anno 1598. Ecclesiae Carthaginensis Pontificalis.',
+        translation: 'Don Sancho Dávila, obispo de la Iglesia pontifical de Cartagena, en el año 1598.',
+        beginners: {
+          tag: 'Casos y declinaciones · 1.er trimestre',
+          prompt: 'En «Ecclesiae Carthaginensis», ¿en qué caso y número está «Ecclesiae» y qué relación expresa con «Carthaginensis»?',
+          options: [
+            { label: 'Genitivo singular; concuerda con el adjetivo «Carthaginensis» («de la Iglesia de Cartagena»).', correct: true },
+            { label: 'Acusativo plural; es complemento directo de un verbo en presente.', correct: false },
+            { label: 'Vocativo singular; es un complemento circunstancial de lugar.', correct: false }
+          ],
+          explanation: '«Ecclesiae» aparece en genitivo singular (1.ª declinación) y «Carthaginensis» funciona como adjetivo concertado («de la Iglesia de Cartagena» / pontifical).'
+        },
+        bachillerato: {
+          tag: 'Epigrafía y contexto tridentino',
+          prompt: '¿A qué momento histórico corresponde el año 1598 que figura en esta inscripción de Sancho Dávila?',
+          options: [
+            { label: 'Al nombramiento de San Fulgencio como patrón de la diócesis por el obispo.', correct: true },
+            { label: 'A la expulsión definitiva de los jesuitas de Murcia.', correct: false },
+            { label: 'A la inauguración del Puente Viejo sobre el Segura.', correct: false }
+          ],
+          explanation: 'Aunque el Seminario se fundó en 1592 siguiendo las directrices del Concilio de Trento, la fecha de 1598 remite al patronazgo de San Fulgencio sobre la diócesis.'
+        }
+      },
+      {
+        id: 'puente-peligros',
+        inShortRoute: true,
+        num: 4,
+        title: 'Puente de los Peligros (Puente Viejo)',
+        era: 'Siglo XVIII · 1742',
+        locationDesc: 'En la parte superior de la hornacina de la Virgen de los Peligros, en el lado derecho del Puente Viejo sobre el río Segura.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Puente+de+los+Peligros+Murcia',
+        latinRaw: 'SALUS IN PERICULIS',
+        latinExpanded: 'Salus in periculis.',
+        translation: 'Salvación en los peligros.',
+        beginners: {
+          tag: 'CCL y caso · 1.er trimestre',
+          prompt: 'En la expresión «in periculis», ¿en qué caso está «periculis» y qué función sintáctica desempeña el sintagma?',
+          options: [
+            { label: 'Ablativo plural; forma un complemento circunstancial de lugar («en los peligros»).', correct: true },
+            { label: 'Nominativo singular; es el sujeto de un verbo en pretérito imperfecto.', correct: false },
+            { label: 'Acusativo singular; es complemento directo.', correct: false }
+          ],
+          explanation: 'Tras la preposición «in» con valor locativo/situacional, «periculis» está en ablativo plural (2.ª declinación, neutro *periculum*), formando un CCL.'
+        },
+        bachillerato: {
+          tag: 'Sintaxis nominal y devoción fluvial',
+          prompt: '¿En qué caso está «periculis» dentro del CCL «in periculis» y por qué se invoca esta «salus» junto al río?',
+          options: [
+            { label: 'Ablativo plural; se implora protección mariana ante las crecidas y riadas del Segura.', correct: true },
+            { label: 'Genitivo plural; hace referencia a los marineros del puerto de Cartagena.', correct: false },
+            { label: 'Dativo plural; indica el destinatario de un tributo municipal.', correct: false }
+          ],
+          explanation: '«Periculis» es ablativo plural de *periculum* («in periculis», CCL) y alude a los peligros de las riadas en el Puente Viejo, donde se colocó la imagen en 1742.'
+        }
+      },
+      {
+        id: 'palacio-almudi',
+        inShortRoute: true,
+        num: 5,
+        title: 'Palacio del Almudí · Plaza de Santo Domingo / Plano de San Francisco',
+        era: 'Siglo XVI · 1575',
+        locationDesc: 'En el relieve de la fachada del antiguo pósito o almudí (hoy espacio cultural y Archivo Municipal), esculpido por Hernando de Torquemada.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Palacio+del+Almodi+Murcia',
+        latinRaw: 'CHARITAS QUAE AD CREATIONEM COEGIT, IPSA COGAT AD REGNANDVM',
+        latinExpanded: 'Charitas quae ad creationem coegit, ipsa cogat ad regnandum.',
+        translation: 'La Caridad, que impulsó la obra, ella misma impulse a regentarla.',
+        beginners: {
+          tag: 'Tiempos verbales simples · 1.er trimestre',
+          prompt: 'Observa los verbos «coegit» («impulsó») y «cogat» («impulse») en la traducción: ¿qué diferencia temporal y modal se aprecia?',
+          options: [
+            { label: '«Coegit» remite al pasado (pretérito perfecto simple: «impulsó») y «cogat» expresa deseo/impulso («impulse»).', correct: true },
+            { label: 'Ambos están en pretérito imperfecto del pasado («impulsaba» y «regentaba»).', correct: false },
+            { label: '«Coegit» es presente de indicativo y «cogat» es pretérito perfecto simple.', correct: false }
+          ],
+          explanation: '«Coegit» (de *cogere*) apunta a la acción ya realizada al impulsar la obra («impulsó»), mientras «cogat» proyecta ese impulso hacia el gobierno/administración del pósito.'
+        },
+        bachillerato: {
+          tag: 'Alegoría cívica y función del pósito',
+          prompt: '¿Qué representa el relieve y qué sentido tiene el lema «Charitas quae ad creationem coegit, ipsa cogat ad regnandum»?',
+          options: [
+            { label: 'La alegoría de la Caridad; pide que el mismo espíritu caritativo rija el reparto del grano en el pósito.', correct: true },
+            { label: 'La victoria naval de Lepanto; celebra la fundación de una universidad.', correct: false },
+            { label: 'Un edicto fiscal sobre la seda; prohíbe el comercio de trigo.', correct: false }
+          ],
+          explanation: 'El relieve muestra a la Caridad con niños y símbolos murcianos; el lema vincula el origen de la obra con la gestión justa y solidaria del grano para quienes lo necesitaban.'
+        }
+      },
+      {
+        id: 'monumento-inmaculada-sta-catalina',
+        inShortRoute: false,
+        num: 6,
+        title: 'Monumento a la Inmaculada · Plaza de Santa Catalina',
+        era: 'Siglo XX · 1954',
+        locationDesc: 'En el pedestal (lápida sur) del monumento central de la Plaza de Santa Catalina, diseñado por Carbonell y realizado por Juan González Moreno.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Plaza+de+Santa+Catalina+Murcia',
+        latinRaw: 'A.M.D.G. et B.M.V.',
+        latinExpanded: 'Ad Maiorem Dei Gloriam et Beatissimae Virginis Mariae [Honorem].',
+        translation: 'Para mayor gloria de Dios y [honor] de la Santísima Virgen María.',
+        beginners: {
+          tag: 'Adjetivos y caso genitivo · 1.er trimestre',
+          prompt: 'En «Ad Maiorem Dei Gloriam», ¿qué función cumple «Maiorem» y en qué caso está «Dei»?',
+          options: [
+            { label: '«Maiorem» es un adjetivo en acusativo singular concertado con «Gloriam»; «Dei» está en genitivo singular («de Dios»).', correct: true },
+            { label: '«Maiorem» es un verbo en presente y «Dei» es un ablativo plural.', correct: false },
+            { label: '«Maiorem» es un complemento circunstancial de lugar y «Dei» es nominativo plural.', correct: false }
+          ],
+          explanation: '«Gloriam» va en acusativo singular tras la preposición «Ad», concertando con el adjetivo «Maiorem» («mayor gloria»), mientras «Dei» («de Dios») va en genitivo singular.'
+        },
+        bachillerato: {
+          tag: 'Siglas latinas y tradición ignaciana',
+          prompt: '¿Qué lema espiritual recoge la sigla A.M.D.G. y con qué conmemoración se inauguró este monumento en 1954?',
+          options: [
+            { label: 'El lema de San Ignacio de Loyola; se inauguró en el centenario de la definición del dogma inmaculista.', correct: true },
+            { label: 'El lema de la Orden de Predicadores; se inauguró en el centenario de la Reconquista.', correct: false },
+            { label: 'Un verso de Propercio; se inauguró al abrirse el Archivo Municipal.', correct: false }
+          ],
+          explanation: 'A.M.D.G. procede de la tradición ignaciana (*Ad Maiorem Dei Gloriam*), ampliada aquí con B.M.V., y el monumento se levantó en 1954 en el centenario de la proclamación del dogma.'
+        }
+      },
+      {
+        id: 'puerta-santa-catalina',
+        inShortRoute: false,
+        num: 7,
+        title: 'Iglesia de Santa Catalina · Puerta del Templo',
+        era: 'Inicio del siglo XX · 1901',
+        locationDesc: 'A la izquierda de la puerta de la iglesia de Santa Catalina, rodeando una lápida conmemorativa del primer día del siglo XX.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iglesia+de+Santa+Catalina+Murcia',
+        latinRaw: 'ERIT TIBI DOMINUS IN LUCEM SEMPITERNAM · ET DUCAM CAECOS IN VIAM QUAM NESCIERUNT · VENITE AD ME OMNES ... ET EGO REFICIAM VOS · EGO SUM LUX MUNDI QUI SEQUITUR ME NON AMBULAT IN TENEBRIS',
+        latinExpanded: 'Erit tibi Dominus in lucem sempiternam (Is. 60, 19) · Et ducam caecos in viam quam nescierunt (Is. 42, 16) · Venite ad me omnes [qui laboratis et onerati estis] et ego reficiam vos (Mt. 11, 28) · Ego sum lux mundi: qui sequitur me non ambulat in tenebris (Ioh. 8, 12).',
+        translation: 'Tendrás al Señor como luz eterna · Conduciré a los ciegos a un camino que no han conocido · Venid a mí todos... y yo os repararé · Yo soy la luz del mundo: el que me sigue no camina en las tinieblas.',
+        beginners: {
+          tag: 'Persona verbal y presente · 1.er trimestre',
+          prompt: 'En «non ambulat in tenebris» («no camina en las tinieblas»), ¿en qué persona, número y tiempo verbal está «ambulat»?',
+          options: [
+            { label: '3.ª persona del singular, presente de indicativo («camina»).', correct: true },
+            { label: '1.ª persona del plural, pretérito imperfecto («caminábamos»).', correct: false },
+            { label: '2.ª persona del singular, pretérito perfecto simple («caminaste»).', correct: false }
+          ],
+          explanation: '«Ambulat» corresponde a la 3.ª persona del singular del presente de indicativo («camina»), acompañando a «in tenebris» (ablativo plural con valor locativo).'
+        },
+        bachillerato: {
+          tag: 'Intertextualidad bíblica y motivo luz-tinieblas',
+          prompt: '¿Qué hilo temático une las cuatro inscripciones latinas que rodean la lápida central de Santa Catalina?',
+          options: [
+            { label: 'La metáfora de la luz frente a las tinieblas y la guía/reparación divina, eco de la lápida central.', correct: true },
+            { label: 'La genealogía de los reyes de Castilla y León.', correct: false },
+            { label: 'Las ordenanzas gremiales de los tejedores de seda.', correct: false }
+          ],
+          explanation: 'Tres citas inciden en la luz y el camino frente a las tinieblas (Is 60, 19; Is 42, 16; Jn 8, 12) y otra en el consuelo/reparación (Mt 11, 28), en sintonía con el homenaje de 1901.'
+        }
+      },
+      {
+        id: 'san-nicolas',
+        inShortRoute: true,
+        num: 8,
+        title: 'Iglesia de San Nicolás · Calle San Nicolás',
+        era: 'Hacia el siglo VI (reutilizada en s. XVIII)',
+        locationDesc: 'Incustrada en la fachada poniente de la iglesia de San Nicolás, algo por encima del zócalo y cerca de la esquina con la Plaza Mayor.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iglesia+de+San+Nicolas+Murcia',
+        latinRaw: 'L. PETRONIVS L. F. CELER',
+        latinExpanded: 'Lucius Petronius, Lucii filius, Celer.',
+        translation: 'Lucio Petronio Céler, hijo de Lucio.',
+        beginners: {
+          tag: 'Nominativo y filiación · 1.er trimestre',
+          prompt: 'En «L. PETRONIVS L. F. CELER», ¿en qué caso están el nombre y el cognomen y qué significa la abreviatura «L. F.»?',
+          options: [
+            { label: 'Nominativo singular; «L. F.» significa «Lucii filius» («hijo de Lucio»).', correct: true },
+            { label: 'Dativo plural; «L. F.» significa «Legio Felix».', correct: false },
+            { label: 'Acusativo singular; «L. F.» significa «locus funebris».', correct: false }
+          ],
+          explanation: 'El difunto aparece en nominativo singular (2.ª declinación en *Petronius* / *Lucius*), y «L. F.» es la fórmula epigráfica habitual para la filiación: *Lucii filius*.'
+        },
+        bachillerato: {
+          tag: 'Epigrafía antigua y reempleo arquitectónico',
+          prompt: '¿Qué tipo de inscripción es esta lápida y qué particularidad presenta su ubicación actual en San Nicolás?',
+          options: [
+            { label: 'Es una inscripción funeraria antigua (h. s. VI) reutilizada como material constructivo en el templo.', correct: true },
+            { label: 'Es un miliario romano original situado en su lugar de origen junto al Segura.', correct: false },
+            { label: 'Es una placa conmemorativa colocada en 2011 por la Academia de Medicina.', correct: false }
+          ],
+          explanation: 'Se trata de una lápida funeraria datada hacia el siglo VI que fue reutilizada en la fábrica de la iglesia de San Nicolás.'
+        }
+      },
+      {
+        id: 'san-andres',
+        inShortRoute: false,
+        num: 9,
+        title: 'Iglesia de San Andrés · Plaza de San Andrés',
+        era: 'Siglo XVIII (traslado en 1886)',
+        locationDesc: 'Sobre la hornacina de la puerta de la iglesia de San Andrés, antiguo convento de los Agustinos.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iglesia+de+San+Andres+Murcia',
+        latinRaw: 'MAG.NE PAT.R AUG.NE TIBI COM.DO ECC. MEAM',
+        latinExpanded: 'Magne pater Augustine, tibi commendo ecclesiam meam.',
+        translation: 'Magno padre Agustín, te encomiendo mi Iglesia.',
+        beginners: {
+          tag: 'Vocativo, dativo y presente · 1.er trimestre',
+          prompt: 'En «Magne pater Augustine, tibi commendo ecclesiam meam», ¿en qué caso está «Augustine» y qué significa «tibi»?',
+          options: [
+            { label: 'Vocativo singular (apelación directa); «tibi» es dativo singular («a ti» / «te»).', correct: true },
+            { label: 'Genitivo plural; «tibi» es un adjetivo posesivo femenino.', correct: false },
+            { label: 'Ablativo singular; «tibi» es un verbo en pretérito perfecto simple.', correct: false }
+          ],
+          explanation: '«Magne pater Augustine» está en vocativo singular para dirigirse a San Agustín; «tibi» es el pronombre personal de 2.ª persona en dativo («a ti» / «te»).'
+        },
+        bachillerato: {
+          tag: 'Historia del edificio y cambio de advocación',
+          prompt: '¿Por qué figura el nombre de San Agustín en la puerta de la actual iglesia de San Andrés?',
+          options: [
+            { label: 'Porque el edificio fue convento agustino hasta el s. XIX y la parroquia de San Andrés se trasladó allí en 1886.', correct: true },
+            { label: 'Porque San Agustín nació en la huerta de Murcia en el siglo VIII.', correct: false },
+            { label: 'Porque fue sede del concejo municipal durante la Edad Media.', correct: false }
+          ],
+          explanation: 'El conjunto perteneció a los Agustinos hasta la desamortización y, tras el decreto de 1886, pasó a ser sede parroquial de San Andrés.'
+        }
+      },
+      {
+        id: 'san-esteban',
+        inShortRoute: true,
+        num: 10,
+        title: 'Iglesia de San Esteban · Plaza de San Esteban',
+        era: 'Siglo XVI · 1561',
+        locationDesc: 'En la fachada principal de la iglesia y antiguo colegio de San Esteban, fundado y costeado por el obispo Esteban de Almeida.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iglesia+de+San+Esteban+Murcia',
+        latinRaw: 'HOC TEMPLVM DIVI STEPHANI SIMVL ET COLLEGIVM SVIS IMPĒSIS CONSTRVXIT ET DOTAVIT STHEPHANVS ALMEIDA NATIONE LVSITANVS CARTHAGIN. EP.S ANNO 1561',
+        latinExpanded: 'Hoc templum Divi Stephani simul et collegium suis impensis construxit et dotavit Sthephanus Almeida natione Lusitanus Carthaginensis Episcopus. Anno 1561.',
+        translation: 'Este templo de san Esteban y al mismo tiempo el colegio lo construyó y dotó, a sus expensas, Esteban Almeida, lusitano de nacimiento, obispo de Cartagena; en el año 1561.',
+        beginners: {
+          tag: 'Pretérito perfecto simple y adjetivo · 1.er trimestre',
+          prompt: 'En «construxit et dotavit», ¿en qué tiempo verbal están ambos verbos y qué indica «Lusitanus» junto a «natione»?',
+          options: [
+            { label: 'Pretérito perfecto simple («construyó» y «dotó»); «Lusitanus» indica el origen lusitano/portugués.', correct: true },
+            { label: 'Pretérito imperfecto («construía» y «dotaba»); «Lusitanus» es un adverbio de lugar.', correct: false },
+            { label: 'Presente de indicativo («construye» y «dota»); «Lusitanus» es un numeral ordinal.', correct: false }
+          ],
+          explanation: '«Construxit» y «dotavit» son formas de pretérito perfecto simple (3.ª persona del singular), y «natione Lusitanus» especifica el origen del fundador.'
+        },
+        bachillerato: {
+          tag: 'Mecenazgo episcopal y conjunto de San Esteban',
+          prompt: '¿Qué obras promueve Esteban de Almeida según esta lápida y qué carácter tuvo el colegio en la historia de Murcia?',
+          options: [
+            { label: 'El templo y el colegio a sus expensas; fue un centro de formación humanística y científica vinculado a los jesuitas.', correct: true },
+            { label: 'El acueducto romano y las murallas islámicas de la ciudad.', correct: false },
+            { label: 'El hospital de San Juan de Dios y el teatro Romea.', correct: false }
+          ],
+          explanation: 'Esteban de Almeida costeó el colegio y la iglesia de San Esteban, un hito educativo y cultural de la Murcia del siglo XVI.'
+        }
+      },
+      {
+        id: 'santo-domingo',
+        inShortRoute: false,
+        num: 11,
+        title: 'Iglesia de Santo Domingo · Plaza de Santo Domingo',
+        era: 'Siglo XVI · inaugurada en 1591',
+        locationDesc: 'En la portada de acceso desde la plaza (entrada a la Capilla de la Virgen del Rosario), en la plaza de Santo Domingo.',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Plaza+de+Santo+Domingo+Murcia',
+        latinRaw: 'AVE MARIA GRATIA PLENA DOMINVS TECVM',
+        latinExpanded: 'Ave Maria, gratia plena, Dominus tecum.',
+        translation: 'Ave, María, llena de gracia, el Señor [está/esté] contigo.',
+        beginners: {
+          tag: 'Adjetivo y declinación · 1.er trimestre',
+          prompt: 'En «Maria, gratia plena», ¿en qué caso está «plena» y con qué palabra concuerda?',
+          options: [
+            { label: 'Nominativo o vocativo singular femenino; concuerda con «Maria» («llena de gracia»).', correct: true },
+            { label: 'Acusativo plural neutro; concuerda con «Dominus».', correct: false },
+            { label: 'Genitivo plural masculino; es complemento del nombre.', correct: false }
+          ],
+          explanation: '«Plena» es un adjetivo de la 1.ª clase en femenino singular que califica a María («llena de gracia»).'
+        },
+        bachillerato: {
+          tag: 'Tradición evangélica y arquitectura',
+          prompt: '¿En qué evangelio aparece este saludo y qué relación tiene la portada con la de San Esteban?',
+          options: [
+            { label: 'En el Evangelio de Lucas (1, 28); su diseño se atribuye quizá a Pero Monte, como en San Esteban.', correct: true },
+            { label: 'En el libro del Apocalipsis (21, 1); fue tallada en el siglo XIX por González Moreno.', correct: false },
+            { label: 'En las cartas de Cicerón a Ático; procede de un foro romano.', correct: false }
+          ],
+          explanation: 'Es el saludo angélico recogido en Lc 1, 28, inscrito en una portada renacentista/manierista vinculada al entorno de Pero Monte.'
+        }
+      },
+      {
+        id: 'santa-ana-las-anas',
+        inShortRoute: true,
+        num: 12,
+        title: 'Convento de Santa Ana (Las Anas) · Plaza de Santa Ana',
+        era: 'Inicios del siglo XVII · 1603',
+        locationDesc: 'En la placa de la derecha en la portada de la iglesia del convento de las Madres Dominicas de Santa Ana (Las Anas).',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Convento+de+Santa+Ana+Murcia',
+        latinRaw: 'ADORAB.S IN LOCO VBI STETERUNT PEDES EIUS, PS. 131',
+        latinExpanded: 'Adorabimus in loco ubi steterunt pedes eius (Ps. 131, 7).',
+        translation: 'Haremos adoración en este lugar donde se posaron sus pies.',
+        beginners: {
+          tag: 'CCL y verbo · 1.er trimestre',
+          prompt: 'En «in loco» («en este lugar»), ¿en qué caso está «loco» y qué función sintáctica cumple?',
+          options: [
+            { label: 'Ablativo singular (2.ª declinación, *locus*); forma un complemento circunstancial de lugar.', correct: true },
+            { label: 'Acusativo plural; es el sujeto de la oración.', correct: false },
+            { label: 'Genitivo singular; es un adjetivo posesivo.', correct: false }
+          ],
+          explanation: '«In loco» es un complemento circunstancial de lugar en ablativo singular («en el lugar» donde se posaron sus pies).'
+        },
+        bachillerato: {
+          tag: 'Salmo 131 y relato fundacional',
+          prompt: '¿De qué texto bíblico procede la cita latina y qué suceso narra la lápida del convento de Santa Ana?',
+          options: [
+            { label: 'Del Salmo 131 (132), 7; se vincula con la curación milagrosa de sor Isabel Carrillo en 1602.', correct: true },
+            { label: 'De la Eneida de Virgilio; narra la fundación de Cartagena.', correct: false },
+            { label: 'Del código de Justiniano; regula el riego de la huerta.', correct: false }
+          ],
+          explanation: 'Cita el Salmo 131, 7 y acompaña a la inscripción que conmemora la curación milagrosa de sor Isabel Carrillo autentificada en 1603.'
+        }
+      }
+    ];
+
+    const state = {
+      teamName: '',
+      level: 'beginners',
+      route: 'short',
+      rotationSlot: 'auto',
+      currentStopIdx: 0,
+      answers: {}, // stopId -> { selectedIdx, correct, points }
+      photos: {}   // stopId -> dataUrl
+    };
+
+    function getActiveStops() {
+      const base = state.route === 'short'
+        ? STOPS.filter(s => s.inShortRoute)
+        : STOPS.slice();
+
+      const n = base.length;
+      if (n === 0) return [];
+
+      let offset = 0;
+      if (state.rotationSlot === 'auto') {
+        const seedStr = (state.teamName || 'equipo-murcia').trim().toLowerCase();
+        let hash = 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+        }
+        offset = hash % n;
+      } else {
+        offset = (parseInt(state.rotationSlot, 10) || 0) % n;
+      }
+
+      return base.slice(offset).concat(base.slice(0, offset));
+    }
+
+    function selectLevel(lvl) {
+      state.level = lvl;
+      renderHomeConfig();
+    }
+
+    function selectRoute(rt) {
+      state.route = rt;
+      renderHomeConfig();
+    }
+
+    function onRotationChange() {
+      const sel = document.getElementById('rotation-slot');
+      state.rotationSlot = sel.value;
+      updateFirstStopPreview();
+    }
+
+    function updateFirstStopPreview() {
+      const active = getActiveStops();
+      const el = document.getElementById('preview-first-stop-name');
+      if (el && active.length > 0) {
+        el.textContent = `${active[0].title} (${active.length} paradas en total)`;
+      }
+    }
+
+    function renderHomeConfig() {
+      const bBtn = document.getElementById('lvl-beginners');
+      const mBtn = document.getElementById('lvl-bachillerato');
+      if (state.level === 'beginners') {
+        bBtn.className = 'lvl-card text-left p-3.5 rounded-2xl border-2 border-[#9e3b24] bg-amber-50/80 transition';
+        mBtn.className = 'lvl-card text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 transition';
+      } else {
+        mBtn.className = 'lvl-card text-left p-3.5 rounded-2xl border-2 border-[#9e3b24] bg-amber-50/80 transition';
+        bBtn.className = 'lvl-card text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 transition';
+      }
+
+      const sBtn = document.getElementById('route-short');
+      const fBtn = document.getElementById('route-full');
+      if (state.route === 'short') {
+        sBtn.className = 'route-card text-left p-3.5 rounded-2xl border-2 border-[#9e3b24] bg-amber-50/80 transition';
+        fBtn.className = 'route-card text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 transition';
+      } else {
+        fBtn.className = 'route-card text-left p-3.5 rounded-2xl border-2 border-[#9e3b24] bg-amber-50/80 transition';
+        sBtn.className = 'route-card text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 transition';
+      }
+
+      updateFirstStopPreview();
+    }
+
+    function getTotalScore() {
+      let pts = 0;
+      Object.values(state.answers).forEach(a => { pts += (a.points || 0); });
+      Object.keys(state.photos).forEach(() => { pts += 5; });
+      return pts;
+    }
+
+    function updateHeader() {
+      const score = getTotalScore();
+      const pill = document.getElementById('score-pill');
+      const scoreEl = document.getElementById('header-score');
+      const subEl = document.getElementById('header-subtitle');
+
+      if (state.teamName) {
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        scoreEl.textContent = score;
+        const lvlLabel = state.level === 'beginners' ? 'Principiantes' : 'Bachillerato';
+        subEl.textContent = `${state.teamName} · ${lvlLabel}`;
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+        subEl.textContent = 'Ginkana Epigráfica Móvil';
+      }
+    }
+
+    function startGymkhana() {
+      const input = document.getElementById('team-name');
+      const entered = input.value.trim();
+      state.teamName = entered || 'Equipo Murciano';
+      state.currentStopIdx = 0;
+      updateHeader();
+      showRouteScreen();
+    }
+
+    function showHomeConfig() {
+      document.getElementById('screen-home').classList.remove('hidden');
+      document.getElementById('screen-route').classList.add('hidden');
+      document.getElementById('screen-stop').classList.add('hidden');
+      document.getElementById('team-name').value = state.teamName;
+      document.getElementById('rotation-slot').value = state.rotationSlot;
+      renderHomeConfig();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      if (!state.teamName) {
+        showHomeConfig();
+      } else {
+        showRouteScreen();
+      }
+    }
+
+    function showRouteScreen() {
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-stop').classList.add('hidden');
+      document.getElementById('screen-route').classList.remove('hidden');
+
+      const activeStops = getActiveStops();
+      const completedCount = activeStops.filter(s => state.answers[s.id] || state.photos[s.id]).length;
+      const pct = activeStops.length ? Math.round((completedCount / activeStops.length) * 100) : 0;
+
+      document.getElementById('route-team-badge').textContent = state.teamName.toUpperCase();
+      document.getElementById('route-title').textContent =
+        state.route === 'short' ? 'Ruta Esencial (6 paradas)' : 'Ruta Completa (12 paradas)';
+      document.getElementById('route-progress-text').textContent = `${completedCount} / ${activeStops.length}`;
+      document.getElementById('route-progress-bar').style.width = `${pct}%`;
+
+      const lvlText = state.level === 'beginners' ? 'Principiantes (1.er trim.)' : 'Bachillerato';
+      const rotText = state.rotationSlot === 'auto'
+        ? 'Orden automático por equipo'
+        : `Rotación Turno ${parseInt(state.rotationSlot, 10) + 1}`;
+      document.getElementById('route-meta-tags').textContent = `${lvlText} · ${rotText}`;
+
+      const listEl = document.getElementById('stops-list');
+      listEl.innerHTML = '';
+
+      activeStops.forEach((stop, idx) => {
+        const ans = state.answers[stop.id];
+        const hasPhoto = Boolean(state.photos[stop.id]);
+        const done = Boolean(ans || hasPhoto);
+
+        let badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600">Pendiente</span>';
+        if (ans && ans.correct) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Resuelta</span>';
+        } else if (ans && !ans.correct) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Revisada</span>';
+        } else if (hasPhoto) {
+          badgeHtml = '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">📷 Foto</span>';
+        }
+
+        const card = document.createElement('div');
+        card.className = `glass-card rounded-2xl p-4 flex items-center justify-between gap-3 ${done ? 'border-l-4 border-l-[#355e47]' : ''}`;
+        card.innerHTML = `
+          <button type="button" onclick="openStop(${idx})" class="flex-1 text-left flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full ${idx === 0 ? 'bg-[#9e3b24] text-white' : 'bg-stone-200 text-stone-800'} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+              ${idx + 1}
+            </span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-stone-500">${stop.era} · Epígrafe #${stop.num}</div>
+              <div class="font-bold text-sm text-stone-900 leading-snug">${stop.title}</div>
+              <div class="text-xs text-stone-600 mt-1 line-clamp-1">${stop.latinExpanded}</div>
+            </div>
+          </button>
+          <div class="flex flex-col items-end gap-2 shrink-0">
+            ${badgeHtml}
+            <a href="${stop.mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#355e47] hover:underline">
+              Maps ↗
+            </a>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      updateHeader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openStop(idx) {
+      const activeStops = getActiveStops();
+      state.currentStopIdx = Math.max(0, Math.min(idx, activeStops.length - 1));
+      const stop = activeStops[state.currentStopIdx];
+
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-route').classList.add('hidden');
+      document.getElementById('screen-stop').classList.remove('hidden');
+
+      document.getElementById('stop-step-pill').textContent = `Parada ${state.currentStopIdx + 1} de ${activeStops.length}`;
+      document.getElementById('stop-era-badge').textContent = stop.era;
+      document.getElementById('stop-title').textContent = stop.title;
+      document.getElementById('stop-location-desc').textContent = stop.locationDesc;
+      document.getElementById('stop-maps-link').href = stop.mapsUrl;
+
+      document.getElementById('stop-latin-raw').textContent = stop.latinRaw;
+      document.getElementById('stop-latin-expanded').textContent = stop.latinExpanded;
+      document.getElementById('expanded-transcription-box').classList.add('hidden');
+      document.getElementById('btn-toggle-expanded').textContent = 'Transcripción desarrollada';
+
+      // Traducción visible en Principiantes
+      const transBox = document.getElementById('beginners-translation-box');
+      if (state.level === 'beginners') {
+        transBox.classList.remove('hidden');
+        document.getElementById('stop-translation-text').textContent = stop.translation;
+      } else {
+        transBox.classList.add('hidden');
+      }
+
+      // Pregunta según nivel
+      const qData = state.level === 'beginners' ? stop.beginners : stop.bachillerato;
+      document.getElementById('question-tag').textContent = qData.tag;
+      document.getElementById('question-prompt').textContent = qData.prompt;
+
+      const optionsContainer = document.getElementById('question-options');
+      optionsContainer.innerHTML = '';
+
+      const savedAnswer = state.answers[stop.id];
+      const letters = ['A', 'B', 'C'];
+
+      qData.options.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let styleClass = 'option-btn w-full text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-400 text-xs sm:text-sm font-medium text-stone-900 flex items-start gap-2.5';
+
+        if (savedAnswer) {
+          if (oIdx === savedAnswer.selectedIdx) {
+            styleClass = opt.correct
+              ? 'option-btn w-full text-left p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-950 flex items-start gap-2.5'
+              : 'option-btn w-full text-left p-3.5 rounded-2xl border-2 border-red-500 bg-red-50 text-xs sm:text-sm font-semibold text-red-950 flex items-start gap-2.5';
+          } else if (opt.correct) {
+            styleClass = 'option-btn w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500/70 bg-emerald-50/50 text-xs sm:text-sm font-semibold text-emerald-900 flex items-start gap-2.5';
+          }
+        }
+
+        btn.className = styleClass;
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-full bg-stone-100 border border-stone-300 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+            ${letters[oIdx] || oIdx + 1}
+          </span>
+          <span class="leading-snug">${opt.label}</span>
+        `;
+        btn.onclick = () => handleAnswer(stop.id, oIdx);
+        optionsContainer.appendChild(btn);
+      });
+
+      const fbEl = document.getElementById('question-feedback');
+      if (savedAnswer) {
+        fbEl.classList.remove('hidden');
+        if (savedAnswer.correct) {
+          fbEl.className = 'rounded-2xl p-3.5 text-xs leading-relaxed border border-emerald-300 bg-emerald-50 text-emerald-950';
+          fbEl.innerHTML = `<div class="font-extrabold mb-1">✓ ¡Respuesta correcta! (+15 pts)</div><div>${qData.explanation}</div>`;
+        } else {
+          fbEl.className = 'rounded-2xl p-3.5 text-xs leading-relaxed border border-amber-300 bg-amber-50 text-stone-900';
+          fbEl.innerHTML = `<div class="font-extrabold mb-1">Revisa la explicación (0 pts en esta pregunta)</div><div>${qData.explanation}</div>`;
+        }
+      } else {
+        fbEl.classList.add('hidden');
+        fbEl.innerHTML = '';
+      }
+
+      // Estado de foto
+      const photoData = state.photos[stop.id];
+      const photoWrap = document.getElementById('photo-preview-wrap');
+      const photoBadge = document.getElementById('photo-bonus-badge');
+      document.getElementById('photo-input').value = '';
+
+      if (photoData) {
+        photoWrap.classList.remove('hidden');
+        document.getElementById('photo-preview-img').src = photoData;
+        photoBadge.textContent = '+5 pts ✓';
+        photoBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        photoWrap.classList.add('hidden');
+        document.getElementById('photo-preview-img').src = '';
+        photoBadge.textContent = '+5 pts';
+        photoBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900';
+      }
+
+      // Estado general de la parada
+      const statusBadge = document.getElementById('stop-status-badge');
+      if (savedAnswer || photoData) {
+        statusBadge.textContent = 'Registrada';
+        statusBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        statusBadge.textContent = 'Pendiente';
+        statusBadge.className = 'shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600';
+      }
+
+      // Botones anterior / siguiente
+      const prevBtn = document.getElementById('btn-prev-stop');
+      const nextBtn = document.getElementById('btn-next-stop');
+      prevBtn.disabled = state.currentStopIdx === 0;
+      prevBtn.classList.toggle('opacity-40', state.currentStopIdx === 0);
+
+      if (state.currentStopIdx === activeStops.length - 1) {
+        nextBtn.textContent = 'Finalizar y ver resumen →';
+      } else {
+        nextBtn.textContent = 'Siguiente parada →';
+      }
+
+      updateHeader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleExpandedTranscription() {
+      const box = document.getElementById('expanded-transcription-box');
+      const btn = document.getElementById('btn-toggle-expanded');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        box.classList.remove('hidden');
+        btn.textContent = 'Ocultar transcripción';
+      } else {
+        box.classList.add('hidden');
+        btn.textContent = 'Transcripción desarrollada';
+      }
+    }
+
+    function handleAnswer(stopId, selectedIdx) {
+      const stop = STOPS.find(s => s.id === stopId);
+      if (!stop) return;
+      const qData = state.level === 'beginners' ? stop.beginners : stop.bachillerato;
+      const chosen = qData.options[selectedIdx];
+      if (!chosen) return;
+
+      const prev = state.answers[stopId];
+      if (prev && prev.correct) {
+        // Ya acertada previamente
+        openStop(state.currentStopIdx);
+        return;
+      }
+
+      state.answers[stopId] = {
+        selectedIdx,
+        correct: Boolean(chosen.correct),
+        points: chosen.correct ? 15 : 0
+      };
+
+      updateHeader();
+      openStop(state.currentStopIdx);
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const activeStops = getActiveStops();
+      const stop = activeStops[state.currentStopIdx];
+      if (!stop) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.photos[stop.id] = e.target.result;
+        updateHeader();
+        openStop(state.currentStopIdx);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+      const activeStops = getActiveStops();
+      const stop = activeStops[state.currentStopIdx];
+      if (!stop) return;
+      delete state.photos[stop.id];
+      updateHeader();
+      openStop(state.currentStopIdx);
+    }
+
+    function navigateStop(delta) {
+      const activeStops = getActiveStops();
+      const targetIdx = state.currentStopIdx + delta;
+      if (targetIdx < 0) return;
+      if (targetIdx >= activeStops.length) {
+        openProgressModal();
+        return;
+      }
+      openStop(targetIdx);
+    }
+
+    function openProgressModal() {
+      const activeStops = getActiveStops();
+      const team = state.teamName || 'Equipo sin nombre';
+      const lvlLabel = state.level === 'beginners' ? 'Principiantes (1.er trimestre)' : 'Bachillerato';
+      const totalScore = getTotalScore();
+      const answeredCount = activeStops.filter(s => Boolean(state.answers[s.id])).length;
+      const correctCount = activeStops.filter(s => state.answers[s.id] && state.answers[s.id].correct).length;
+      const photoCount = activeStops.filter(s => Boolean(state.photos[s.id])).length;
+
+      document.getElementById('modal-team-sub').textContent = `${team} · ${lvlLabel}`;
+      document.getElementById('modal-score').textContent = totalScore;
+      document.getElementById('modal-answered').textContent = `${answeredCount}/${activeStops.length}`;
+      document.getElementById('modal-photos').textContent = photoCount;
+
+      const lines = [
+        `GINKANA LATÍN EN MURCIA - INFORME DE EQUIPO`,
+        `Equipo: ${team}`,
+        `Nivel: ${lvlLabel}`,
+        `Ruta: ${state.route === 'short' ? 'Esencial (6 paradas)' : 'Completa (12 paradas)'}`,
+        `Puntuación total: ${totalScore} pts`,
+        `Preguntas respondidas: ${answeredCount}/${activeStops.length} (Aciertos: ${correctCount})`,
+        `Fotos adjuntadas: ${photoCount}/${activeStops.length}`,
+        `--- Detalle por parada ---`
+      ];
+
+      activeStops.forEach((s, i) => {
+        const a = state.answers[s.id];
+        const p = Boolean(state.photos[s.id]);
+        const qStatus = !a ? 'Sin responder' : (a.correct ? 'Acierto (+15)' : 'Fallo (0)');
+        const pStatus = p ? 'Foto (+5)' : 'Sin foto';
+        lines.push(`${i + 1}. ${s.title} -> ${qStatus} | ${pStatus}`);
+      });
+
+      document.getElementById('report-output').value = lines.join('
+');
+      document.getElementById('copy-toast').classList.add('hidden');
+      document.getElementById('progress-modal').classList.remove('hidden');
+    }
+
+    function closeProgressModal() {
+      document.getElementById('progress-modal').classList.add('hidden');
+    }
+
+    function copyReport() {
+      const ta = document.getElementById('report-output');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).catch(() => {});
+      }
+      document.execCommand('copy');
+      document.getElementById('copy-toast').classList.remove('hidden');
+    }
+
+    function resetGymkhana() {
+      state.answers = {};
+      state.photos = {};
+      state.currentStopIdx = 0;
+      closeProgressModal();
+      updateHeader();
+      showRouteScreen();
+    }
+
+    document.getElementById('team-name').addEventListener('input', (e) => {
+      state.teamName = e.target.value;
+      updateFirstStopPreview();
+    });
+
+    renderHomeConfig();
+    updateHeader();
+  </script>
+</body>
+</html>
